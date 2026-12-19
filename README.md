@@ -143,4 +143,3 @@ cmake --build build --target UserTable_test ESUser_test -j4
 [UserServer](Chat_sys/Code/Server/user/src/User_Server.hpp) 在注册时将用户资料和加盐的密码哈希写入 MySQL。后台线程按主键分批读取尚未同步的用户，用业务用户 ID 覆盖写入 Elasticsearch，成功后标记 `es_synced`。搜索文档只包含用户 ID、昵称、手机号、签名和头像文件 ID，因此新用户从注册到可被搜索之间可能有短暂延迟。
 
 登录时校验密码，通过 Redis Lua 脚本检查并创建会话映射与登录标记。当前会话有效期为 7 天。用户名注册与登录已有处理函数，短信验证、手机号注册登录和资料管理接口仍在开发中。
-# NexusIM
