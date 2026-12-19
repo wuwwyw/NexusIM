@@ -1,0 +1,48 @@
+# Local tests and etcd data
+/test/
+/NexusRPC/test/
+*.etcd/
+
+# Local editor configuration and archived RPC repository metadata
+/.vscode/
+/NexusRPC/.vscode/
+/.nexusrpc-git-backup/
+/.clangd
+
+# Local configuration, certificates and runtime data
+.env*
+!.env.example
+*.local.env
+Config.local.hpp
+*.swp
+*~
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.log
+/storage/
+/Chat_sys/tools/*.pcm
+
+# Standalone example binaries can contain settings from older builds
+/Chat_sys/example/SMS/test
+/Chat_sys/example/ASR/test
+/Chat_sys/example/ODB/*/test_odb
+/Chat_sys/example/websocketpp/websocket_server
+/Chat_sys/example/es_test/es_test
+/Chat_sys/example/AMQP-CPP/test/consume
+/Chat_sys/example/AMQP-CPP/test/public
+
+# Build outputs
+/build/
+/NexusRPC/build/
+*.o
+*.d
+*.a
+*.so
+*.so.*
+*.exe
+a.out
+rpc-demo-server
+rpc-demo-client
