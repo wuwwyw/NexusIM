@@ -24,7 +24,7 @@ public:
         _client = std::make_unique<Dypns::Client>(config);
     }
 
-    bool send(const std::string &phone, size_t size, Redis &redis) {
+    bool send(const std::string &phone, size_t size, Redis &redis, std::string &code_id) {
         try {
             std::string code = generate_code(size);
 
@@ -33,7 +33,8 @@ public:
                 return false;
             }
 
-            redis.set("code:" + phone, code, 300);
+            code_id = generate_code_id();
+            redis.set("code:" + phone, code_id + ":" + code, 300);
 
             Dypns::Models::SendSmsVerifyCodeRequest request;
             request.setPhoneNumber(phone);
@@ -50,7 +51,7 @@ public:
             auto body = response.getBody();
             if (!body.getSuccess() || body.getCode() != "OK") {
                 LOG_ERROR("发送失败: {}", body.getMessage());
-                redis.compare_and_del("code:" + phone, code);
+                redis.compare_and_del("code:" + phone, code_id + ":" + code);
                 return false;
             }
 
@@ -64,9 +65,9 @@ public:
         }
     }
 
-    bool verify(const std::string &phone, const std::string &code, Redis &redis) {
+    bool verify(const std::string &phone, const std::string &code, Redis &redis, const std::string &code_id) {
         try {
-            return redis.compare_and_del("code:" + phone, code);
+            return redis.compare_and_del("code:" + phone, code_id + ":" + code);
         } catch (const std::exception &e) {
             LOG_ERROR("验证异常: {}", e.what());
             return false;
@@ -74,6 +75,12 @@ public:
     }
 
 private:
+    std::string generate_code_id() {
+        static thread_local boost::uuids::random_generator gen;
+        boost::uuids::uuid id = gen();
+        return "verify_" + boost::uuids::to_string(id);
+    }
+
     std::string generate_code(size_t size) {
         std::string code;
         if (size < 4 || size > 8) {

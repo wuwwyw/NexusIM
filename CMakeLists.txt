@@ -15,6 +15,7 @@ find_package(cpr CONFIG REQUIRED)
 find_package(Threads REQUIRED)
 find_package(Protobuf REQUIRED)
 find_package(etcd-cpp-api CONFIG REQUIRED)
+find_package(gflags CONFIG REQUIRED)
 
 include(cmake/NexusJson.cmake)
 

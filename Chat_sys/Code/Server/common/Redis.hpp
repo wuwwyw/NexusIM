@@ -25,10 +25,10 @@ public:
         _redis = std::make_unique<redis>(opts, pool_opt);
     }
 
-    bool create_session(const std::string& user_id, int ttl, std::string *const session_id) {
+    bool create_session(const std::string& user_id, int ttl, std::string &session_id) {
         if (ttl <= 0) return false;
 
-        *session_id = generateSessionId();
+        session_id = generateSessionId();
 
         const std::string script = R"(
             if redis.call('EXISTS', KEYS[1], KEYS[2]) > 0 then
@@ -43,8 +43,8 @@ public:
 
         return _redis->eval<long long>(
             script,
-            {"session:" + *session_id, "login:" + user_id},
-            {user_id, *session_id, std::to_string(ttl)}
+            {"session:" + session_id, "login:" + user_id},
+            {user_id, session_id, std::to_string(ttl)}
         ) == 1;
     }
 

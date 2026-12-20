@@ -39,7 +39,7 @@ public:
             tran->commit();
             return true;
         } catch (const std::exception &e) {
-            LOG_ERROR("插入用户信息失败: {}", e.what());
+            LOG_ERROR("mysql插入用户信息失败: {}", e.what());
             throw;
         }
     }
@@ -51,52 +51,52 @@ public:
             tran->commit();
             return true;
         } catch (const std::exception &e) {
-            LOG_ERROR("更新用户信息失败: {}", e.what());
+            LOG_ERROR("mysql更新用户信息失败: {}", e.what());
             throw;
         }
     }
 
-    std::shared_ptr<User> select_by_nickname(const std::string& nickname) {
+    std::unique_ptr<User> select_by_nickname(const std::string& nickname) {
         try {
             auto tran = transaction(_db);
             typedef odb::query<User> query;
-            std::shared_ptr <User> res(
+            std::unique_ptr <User> res(
                 _db->query_one<User>(query::nickname == nickname)
             );
             tran->commit();
             return res;
         } catch (const std::exception &e) {
-            LOG_ERROR("用户名查询失败: {}", e.what());
+            LOG_ERROR("mysql用户名查询失败: {}", e.what());
             throw;
         }
     }
 
-    std::shared_ptr<User> select_by_phone(const std::string& phone) {
+    std::unique_ptr<User> select_by_phone(const std::string& phone) {
         try {
             auto tran = transaction(_db);
             typedef odb::query<User> query;
-            std::shared_ptr <User> res(
+            std::unique_ptr <User> res(
                 _db->query_one<User>(query::phone_number == phone)
             );
             tran->commit();
             return res;
         } catch (const std::exception &e) {
-            LOG_ERROR("手机号查询失败: {}", e.what());
+            LOG_ERROR("mysql手机号查询失败: {}", e.what());
             throw;
         }
     }
 
-    std::shared_ptr<User> select_by_id(const std::string& user_id) {
+    std::unique_ptr<User> select_by_id(const std::string& user_id) {
         try {
             auto tran = transaction(_db);
             typedef odb::query<User> query;
-            std::shared_ptr <User> res(
+            std::unique_ptr <User> res(
                 _db->query_one<User>(query::user_id == user_id)
             );
             tran->commit();
             return res;
         } catch (const std::exception &e) {
-            LOG_ERROR("用户ID查询失败: {}", e.what());
+            LOG_ERROR("mysql用户ID查询失败: {}", e.what());
             throw;
         }
     }
@@ -114,7 +114,7 @@ public:
             tran->commit();
             return users;
         } catch (const std::exception &e) {
-            LOG_ERROR("用户ID查询多用户失败: {}", e.what());
+            LOG_ERROR("mysql用户ID查询多用户失败: {}", e.what());
             throw;
         }
     }
@@ -147,7 +147,7 @@ public:
 
             tran->commit();
         } catch (const std::exception& e) {
-            LOG_ERROR("用户 {} 同步更新异常: {}", id, e.what());
+            LOG_ERROR("mysql用户 {} 同步更新异常: {}", id, e.what());
         }
     }
 
